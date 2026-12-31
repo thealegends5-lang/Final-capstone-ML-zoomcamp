@@ -1,0 +1,35 @@
+# runs 2 copies of the API
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ids-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ids-api
+  template:
+    metadata:
+      labels:
+        app: ids-api
+    spec:
+      containers:
+        - name: ids-api
+          # the image I built with docker, not from the internet
+          image: ids-api:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          # don't send requests until the model is loaded
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 5
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+              cpu: "1"

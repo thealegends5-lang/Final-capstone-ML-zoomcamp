@@ -28,15 +28,20 @@ def predict(df, saved):
         "attack_type": attack_type,
         # careful: this is the model's score, not a real probability.
         # 70 can still be "Safe" because the threshold is higher
-        "attack_score_percent": (proba * 100).round(1),
+        "attack_score_percent": (proba.astype(float) * 100).round(1),
     }, index=df.index)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print("usage: python predict.py my_file.csv")
+    if len(sys.argv) == 1:
+        file_path = "data/test.csv"
+    elif len(sys.argv) == 2:
+        file_path = sys.argv[1]
+    else:
+        print("usage: python predict.py [my_file.csv]")
         sys.exit(1)
-    df = pd.read_csv(sys.argv[1], encoding="utf-8-sig")
+
+    df = pd.read_csv(file_path, encoding="utf-8-sig")
     result = predict(df, joblib.load(MODEL_FILE))
     result.to_csv("predictions.csv", index=False)
     print(result.head(10))

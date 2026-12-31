@@ -9,11 +9,11 @@ RANDOM_STATE = 42
 MAX_FALSE_ALARM = 0.02   # out of 100 normal connections, 2 can be flagged by mistake (on val)
 UNKNOWN_LIMIT = 0.6      # if the model is less sure than this, don't guess the type
 
-# first model: safe or attack?
-# I tried a bigger one, it looked better in CV but gave more false alarms on test
+# first model: safe or attack
+# XGBoost was the best of five models on validation (see the notebook)
 BINARY_PARAMS = {
-    "n_estimators": 300, "learning_rate": 0.05, "num_leaves": 15,
-    "min_child_samples": 200, "random_state": RANDOM_STATE, "verbose": -1,
+    "n_estimators": 300, "max_depth": 8, "learning_rate": 0.1,
+    "random_state": RANDOM_STATE,
 }
 
 # second model: which attack is it?

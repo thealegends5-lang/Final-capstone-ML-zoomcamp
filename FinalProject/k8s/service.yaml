@@ -1,0 +1,11 @@
+# gives one address for both copies
+apiVersion: v1
+kind: Service
+metadata:
+  name: ids-api
+spec:
+  selector:
+    app: ids-api
+  ports:
+    - port: 8000
+      targetPort: 8000
